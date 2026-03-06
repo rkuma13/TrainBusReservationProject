@@ -1,0 +1,159 @@
+{
+  "info": {
+    "_postman_id": "b7d5f1bb-3f52-47b3-8f99-99e366ab1209",
+    "name": "Train Bus Reservation System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add Trip (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"Delhi\",\n  \"destination\": \"Mumbai\",\n  \"date\": \"2025-01-15\",\n  \"totalSeats\": 50,\n  \"availableSeats\": 50,\n  \"transportType\": \"TRAIN\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/trips",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "trips"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Trips (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/trips",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "trips"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Trip (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"Delhi\",\n  \"destination\": \"Chennai\",\n  \"date\": \"2025-02-10\",\n  \"totalSeats\": 60,\n  \"availableSeats\": 60,\n  \"transportType\": \"TRAIN\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/trips/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "trips",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Book Seats (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/trips/1/book/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "trips",
+            "1",
+            "book",
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search Trips (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/trips/search?source=Delhi&destination=Mumbai&type=TRAIN&seats=2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "trips",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "source",
+              "value": "Delhi"
+            },
+            {
+              "key": "destination",
+              "value": "Mumbai"
+            },
+            {
+              "key": "type",
+              "value": "TRAIN"
+            },
+            {
+              "key": "seats",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Max Available Seats (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/trips/maxSeats",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "trips",
+            "maxSeats"
+          ]
+        }
+      }
+    }
+  ]
+}

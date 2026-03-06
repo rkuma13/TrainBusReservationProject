@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Train/Bus Reservation</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Reservation Form</h1>
+
+        <form action="/trips/search" method="GET">
+            <label>Source:</label>
+            <input type="text" name="source" placeholder="Delhi" required>
+
+            <label>Destination:</label>
+            <input type="text" name="destination" placeholder="Mumbai" required>
+
+            <label>Transport Type:</label>
+            <select name="type">
+                <option value="TRAIN">Train</option>
+                <option value="BUS">Bus</option>
+            </select>
+
+            <label>Seats Required:</label>
+            <input type="number" name="seats" min="1" required>
+
+            <button type="submit">Search Trips</button>
+        </form>
+    </div>
+
+</body>
+</html>
